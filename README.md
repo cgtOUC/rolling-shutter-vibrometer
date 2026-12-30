@@ -37,6 +37,15 @@ python hello.py
 └── data/               # 视频与实验数据（不纳入版本控制）
 ```
 
+## docs/ 目录
+
+- `文献笔记清单.md`：14 条必读文献核实清单与手册引文更正
+- `题目笔记.md`：卷帘快门测振原理、误差三类框架、关键概念与 12 条问题清单
+- `literature/01_wadhwa2013_phase_based_video_motion_processing.md`：相位法运动处理精读
+- `literature/02_liang2008_rolling_shutter_effect.md`：卷帘快门建模与补偿精读
+- `literature/泛读笔记.md`：中文相位法、英文综述与应用案例泛读
+
 ## 学习进度
 
 - [x] Day 1：安装 Anaconda、VS Code Python 扩展、Git，建立本地仓库并跑通 hello.py
+- [x] Day 2–7：文献调研（跳过假设的导师论文），核实 14 条文献元数据，完成 2 篇完整精读笔记、5 篇泛读笔记、文献清单与题目笔记
