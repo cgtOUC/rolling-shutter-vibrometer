@@ -58,7 +58,18 @@ python src/spectrum.py --csv data/displacement_shake.csv --fmin 1 --fmax 14 --ou
 
 # 6 组仿真工况精度验证（输出误差表与 docs/精度验证报告.md）
 python src/validate_simulation.py
+
+# 第 7–8 周：启动 PyQt5 图形界面（--demo 可省略，直接启动空界面）
+python src/app.py --demo data/sample_shake.mp4
 ```
+
+### 桌面软件使用流程（M4/M5）
+
+1. 点「打开视频」选择振动视频，画面显示首帧及视频参数
+2. 选「框选目标 ROI（红）」在首帧拖拽框住振动部件；选「框选参考 ROI（绿）」框住画面中固定不动的参考物（消除相机晃动）；也可在下方输入框直接填 `x,y,w,h`
+3. 设置亚像素、低通截止频率、窗函数、频率搜索范围与 GSD 标定（mm/px，填 0 则仅输出像素幅值）
+4. 点「开始分析」，后台线程计算并绘制位移曲线与幅值谱，显示主振动频率与幅值
+5. 点「导出 CSV / 导出报告 / 导出图像」保存结果与截图存证
 
 ### 各脚本说明
 
@@ -73,6 +84,8 @@ python src/validate_simulation.py
 | `src/displacement.py` | 位移提取核心（亚像素 + 参考点消晃） | `--video --roi --ref-roi --no-subpixel --csv` |
 | `src/spectrum.py` | 滤波与 FFT 频谱、峰值频率/幅值 | `--csv/--video --lowpass --window --fmin --fmax --output` |
 | `src/validate_simulation.py` | 6 组仿真工况精度验证 | 无 |
+| `src/report.py` | 分析报告文本生成与 CSV/Markdown 导出 | 被 `app.py` 调用 |
+| `src/app.py` | PyQt5 桌面软件（M4/M5） | `--demo <视频路径>` |
 
 用自己的手机视频时，把视频放到 `data/` 下并把 `--video` 指向它即可；`--roi` 不填时会打开第一帧窗口，用鼠标框选振动部件后按 Enter 确认。
 
@@ -91,7 +104,9 @@ python src/validate_simulation.py
 │   ├── day12_template_match.py
 │   ├── displacement.py
 │   ├── spectrum.py
-│   └── validate_simulation.py
+│   ├── validate_simulation.py
+│   ├── report.py
+│   └── app.py
 ├── docs/               # 文献笔记、题目笔记、实验记录、需求分析与精度报告
 │   ├── figures/        # 波形图、频谱图、模板匹配与精度验证 CSV
 │   └── literature/     # 文献精读与泛读笔记
@@ -109,6 +124,8 @@ python src/validate_simulation.py
 - `figures/day12_template_match.csv`：模板匹配连续帧坐标变化记录
 - `figures/spectrum_shake.png`：消晃后位移曲线与 10 Hz 幅值谱
 - `figures/simulation_validation.csv`：6 组仿真工况误差对照表
+- `figures/gui_window_main.png`：PyQt5 桌面软件运行截图（ROI 框选对齐存证）
+- `figures/gui_result.png`、`figures/gui_report_sample.md`：GUI 分析结果图与报告样例
 - `第8-12天实验记录.md`：代码运行与验证记录
 - `第13天问题清单.md`：按三类整理的两周问题清单（公式概念 / 代码报错 / 资料缺口）
 - `软件需求分析与模块划分.md`：M1–M5 模块划分、数据流与算法选型（对应手册 1–4 周交付物）
@@ -125,4 +142,5 @@ python src/validate_simulation.py
 - [x] Day 12：`cv2.selectROI` + `cv2.matchTemplate` 模板匹配初体验（使用仿真视频验证，待替换为手机实拍视频）
 - [x] Day 13：按三类整理两周问题清单（公式概念 / 代码报错 / 资料缺口）
 - [x] 第 3–6 周核心链路（M1–M3）：位移提取（亚像素 + 参考点消晃）、SciPy 滤波与 FFT 频谱、6 组仿真精度验证、软件需求分析与模块划分
-- [ ] 第 7–8 周：PyQt5 图形界面（M4）与报告导出集成（M5）
+- [x] 第 7–8 周：PyQt5 图形界面（M4）与报告导出集成（M5），含拖拽 ROI 框选、后台分析、GSD 换算与 CSV/Markdown/PNG 导出
+- [ ] 第 9–10 周：实拍视频与传感器参照数据的精度验证（待实测素材）
