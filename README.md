@@ -94,6 +94,7 @@ python src/day12_template_match.py --video data/sample_vibration.mp4 --roi 265,1
 - `figures/day09_sine_10Hz.png`：10 Hz 正弦波形图（10 个完整周期）
 - `figures/day12_template_match.csv`：模板匹配连续帧坐标变化记录
 - `第8-12天实验记录.md`：代码运行与验证记录
+- `第13天问题清单.md`：按三类整理的两周问题清单（公式概念 / 代码报错 / 资料缺口）
 
 ## 学习进度
 
@@ -104,3 +105,4 @@ python src/day12_template_match.py --video data/sample_vibration.mp4 --roi 265,1
 - [x] Day 10：OpenCV 读视频抽帧，安装 opencv-python 并实跑
 - [x] Day 11：抽帧脚本命令行参数化与函数化，完善 README
 - [x] Day 12：`cv2.selectROI` + `cv2.matchTemplate` 模板匹配初体验（使用仿真视频验证，待替换为手机实拍视频）
+- [x] Day 13：按三类整理两周问题清单（公式概念 / 代码报错 / 资料缺口）
