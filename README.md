@@ -2,6 +2,8 @@
 
 面向轮机设备振动监测的卷帘快门测振与分析软件开发（课题学习与实现仓库）。
 
+> 一页纸进度、验收数据与待办总览见 [`docs/项目总览.md`](docs/项目总览.md)。
+
 ## 课题简介
 
 开发 Python 桌面软件：把相机（手机或工业相机）拍摄的轮机设备振动视频导入软件，自动计算设备振动位移、绘制频谱图、标出振动频率与幅值，最后导出一份分析报告。
@@ -22,10 +24,10 @@
 依赖库安装（在新电脑上只需执行一次）：
 
 ```bash
-pip install numpy matplotlib opencv-python scipy
+pip install numpy matplotlib opencv-python scipy pyqt5
 ```
 
-本项目已验证版本：Python 3.14.6、NumPy 2.4.6、Matplotlib 3.11.0、SciPy 1.18.0、OpenCV 5.1.0。
+本项目已验证版本：Python 3.14.6、NumPy 2.4.6、Matplotlib 3.11.0、SciPy 1.18.0、OpenCV 5.1.0、PyQt5 5.15.13。
 
 ## 快速开始（按顺序跑通）
 
