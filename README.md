@@ -50,6 +50,14 @@ python src/extract_frames.py --video data/sample_vibration.mp4 --outdir data/fra
 
 # 第 12 天：模板匹配（--roi 为 x,y,w,h；不填则弹出窗口交互框选）
 python src/day12_template_match.py --video data/sample_vibration.mp4 --roi 265,185,110,110 --frames 20
+
+# 第 3–6 周核心链路：生成带相机晃动的视频 → 位移提取（亚像素+参考点消晃）→ FFT 频谱
+python src/make_sample_video.py --camera-shake 4.0 --output data/sample_shake.mp4
+python src/displacement.py --video data/sample_shake.mp4 --roi 265,185,110,110 --ref-roi 50,50,90,60 --csv data/displacement_shake.csv
+python src/spectrum.py --csv data/displacement_shake.csv --fmin 1 --fmax 14 --output docs/figures/spectrum_shake.png
+
+# 6 组仿真工况精度验证（输出误差表与 docs/精度验证报告.md）
+python src/validate_simulation.py
 ```
 
 ### 各脚本说明
@@ -58,10 +66,13 @@ python src/day12_template_match.py --video data/sample_vibration.mp4 --roi 265,1
 |---|---|---|
 | `src/day08_basics.py` | 1–100 求和、`is_prime(n)` 素数判断及自检 | 无 |
 | `src/day09_sine_wave.py` | 10 Hz / 1000 Hz 采样 / 1 s 正弦信号与波形图 | 常量 `FREQUENCY_HZ` 等 |
-| `src/make_sample_video.py` | 生成 5 s 仿真振动视频（10 Hz、6 px 幅值） | `--output --fps --duration --freq --amplitude --rolling-shutter` |
+| `src/make_sample_video.py` | 生成 5 s 仿真振动视频（10 Hz、6 px 幅值） | `--output --fps --duration --freq --amplitude --rolling-shutter --camera-shake --shake-freq` |
 | `src/day10_extract_frames.py` | 基础抽帧，打印总帧数与帧率 | 第一个位置参数为视频路径 |
 | `src/extract_frames.py` | 参数化抽帧（函数化整理版） | `--video --outdir --interval --start --prefix --jpeg-quality` |
 | `src/day12_template_match.py` | `cv2.selectROI` + `cv2.matchTemplate` 位移跟踪 | `--video --roi --frames --method --csv` |
+| `src/displacement.py` | 位移提取核心（亚像素 + 参考点消晃） | `--video --roi --ref-roi --no-subpixel --csv` |
+| `src/spectrum.py` | 滤波与 FFT 频谱、峰值频率/幅值 | `--csv/--video --lowpass --window --fmin --fmax --output` |
+| `src/validate_simulation.py` | 6 组仿真工况精度验证 | 无 |
 
 用自己的手机视频时，把视频放到 `data/` 下并把 `--video` 指向它即可；`--roi` 不填时会打开第一帧窗口，用鼠标框选振动部件后按 Enter 确认。
 
@@ -77,9 +88,12 @@ python src/day12_template_match.py --video data/sample_vibration.mp4 --roi 265,1
 │   ├── make_sample_video.py
 │   ├── day10_extract_frames.py
 │   ├── extract_frames.py
-│   └── day12_template_match.py
-├── docs/               # 文献笔记、题目笔记、实验记录、图片与 CSV
-│   ├── figures/        # 波形图、模板匹配结果 CSV
+│   ├── day12_template_match.py
+│   ├── displacement.py
+│   ├── spectrum.py
+│   └── validate_simulation.py
+├── docs/               # 文献笔记、题目笔记、实验记录、需求分析与精度报告
+│   ├── figures/        # 波形图、频谱图、模板匹配与精度验证 CSV
 │   └── literature/     # 文献精读与泛读笔记
 └── data/               # 视频与抽帧图片（不纳入版本控制）
 ```
@@ -93,8 +107,12 @@ python src/day12_template_match.py --video data/sample_vibration.mp4 --roi 265,1
 - `literature/泛读笔记.md`：中文相位法、英文综述与应用案例泛读
 - `figures/day09_sine_10Hz.png`：10 Hz 正弦波形图（10 个完整周期）
 - `figures/day12_template_match.csv`：模板匹配连续帧坐标变化记录
+- `figures/spectrum_shake.png`：消晃后位移曲线与 10 Hz 幅值谱
+- `figures/simulation_validation.csv`：6 组仿真工况误差对照表
 - `第8-12天实验记录.md`：代码运行与验证记录
 - `第13天问题清单.md`：按三类整理的两周问题清单（公式概念 / 代码报错 / 资料缺口）
+- `软件需求分析与模块划分.md`：M1–M5 模块划分、数据流与算法选型（对应手册 1–4 周交付物）
+- `精度验证报告.md`：6 组仿真工况的频率/幅值/RMSE 误差分析与结论
 
 ## 学习进度
 
@@ -106,3 +124,5 @@ python src/day12_template_match.py --video data/sample_vibration.mp4 --roi 265,1
 - [x] Day 11：抽帧脚本命令行参数化与函数化，完善 README
 - [x] Day 12：`cv2.selectROI` + `cv2.matchTemplate` 模板匹配初体验（使用仿真视频验证，待替换为手机实拍视频）
 - [x] Day 13：按三类整理两周问题清单（公式概念 / 代码报错 / 资料缺口）
+- [x] 第 3–6 周核心链路（M1–M3）：位移提取（亚像素 + 参考点消晃）、SciPy 滤波与 FFT 频谱、6 组仿真精度验证、软件需求分析与模块划分
+- [ ] 第 7–8 周：PyQt5 图形界面（M4）与报告导出集成（M5）
